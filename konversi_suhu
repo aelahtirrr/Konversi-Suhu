@@ -1,0 +1,57 @@
+def celsius_to_fahrenheit(c):
+    return (c * 9/5) + 32
+
+def celsius_to_kelvin(c):
+    return c + 273.15
+
+def fahrenheit_to_celsius(f):
+    return (f - 32) * 5/9
+
+def fahrenheit_to_kelvin(f):
+    return (f - 32) * 5/9 + 273.15
+
+def kelvin_to_celsius(k):
+    return k - 273.15
+
+def kelvin_to_fahrenheit(k):
+    return (k - 273.15) * 9/5 + 32
+
+def konversi_suhu(nilai, satuan):
+    satuan = satuan.lower()
+
+    if satuan == 'c' or satuan == 'celsius':
+        c = nilai
+        f = celsius_to_fahrenheit(c)
+        k = celsius_to_kelvin(c)
+    elif satuan == 'f' or satuan == 'fahrenheit':
+        f = nilai
+        c = fahrenheit_to_celsius(f)
+        k = fahrenheit_to_kelvin(f)
+    elif satuan == 'k' or satuan == 'kelvin':
+        k = nilai
+        c = kelvin_to_celsius(k)
+        f = kelvin_to_fahrenheit(k)
+    else:
+        raise ValueError("Tidak dapat diproses")
+
+    return c, f, k
+
+
+def main():
+    print("Konversi Suhu")
+    try:
+        nilai = float(input("Masukkan nilai suhu: "))
+        satuan = input("Masukkan satuan suhu (C/F/K): ")
+
+        c, f, k = konversi_suhu(nilai, satuan)
+
+        print(f"\nHasil konversi:")
+        print(f"Celsius   : {c:.2f} °C")
+        print(f"Fahrenheit: {f:.2f} °F")
+        print(f"Kelvin    : {k:.2f} K")
+
+    except ValueError as e:
+        print("Error:", e)
+
+if __name__ == "__main__":
+    main()
